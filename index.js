@@ -63,7 +63,7 @@ client.on(Events.GuildMemberRemove, async (member) => {
         components: [
           {
             type: 10,
-            content: `### It seems ${userDisplay} has left us... We are now ${memberCount}\n\n-# Unfortunately, he lost his **paid role** because he needs to be on this server in order to maintain paid access on the servers of our projects.`
+            content: `<:left:1579879032852582410>\n### It seems ${userDisplay} has left us... We are now ${memberCount}\n\n-# Unfortunately, he lost his **paid role** because he needs to be on this server in order to maintain paid access on the servers of our projects.`
           }
         ]
       }
