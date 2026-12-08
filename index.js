@@ -1,4 +1,4 @@
-const { Client, GatewayIntentBits, Events } = require('discord.js');
+import { Client, GatewayIntentBits, Events } from 'discord.js';
 
 const TOKEN = process.env.DISCORD_TOKEN;
 const CHANNEL_ID = '1238957654332670022';
