@@ -11,18 +11,22 @@ const client = new Client({
 });
 
 async function sendComponentV2Message(payload) {
-  const response = await fetch(`https://discord.com{CHANNEL_ID}/messages`, {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bot ${TOKEN}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(payload)
-  });
+  try {
+    const response = await fetch(`https://discord.com{CHANNEL_ID}/messages`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bot ${TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
 
-  if (!response.ok) {
-    const errorText = await response.text();
-    console.error(`Ошибка Discord API (${response.status}):`, errorText);
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error(`Ошибка Discord API (${response.status}):`, errorText);
+    }
+  } catch (err) {
+    console.error('Ошибка сети при отправке сообщения:', err);
   }
 }
 
@@ -36,7 +40,7 @@ client.on(Events.GuildMemberAdd, async (member) => {
         components: [
           {
             type: 10,
-            content: `### Greetings <@${member.id}> ! Nice to having you there.\n\nWe are still setting up this server for your convenience. We recommend that you start with the <#1263655414449307658> channel.\n\nUse command \`/bump\` by <@235148962103951360> and <@1222548162741538938> to granted <@&1239000770331017306> role and access to [🔒︎**devlog**](https://discord.com) for limited time.`
+            content: `### Greetings <@${member.id}> ! Nice to having you there.\n\nWe are still setting up this server for your convenience. We recommend that you start with the <#1263655414449307658> channel.\n\nUse command \`/bump\` by <@235148962103951360> and <@1222548162741538938> to granted <@&1239000770331017306> role and access to [🔒︎**devlog**](https://discord.com/channels/1236606426865078354/1263655414449307658/1497887885146329189) for limited time.`
           }
         ]
       }
