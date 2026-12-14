@@ -6,7 +6,7 @@ const CHANNEL_ID = '1238957654332670022';
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMembers // Обязательно для отслеживания входа и выхода!
+    GatewayIntentBits.GuildMembers // Обязательно должно быть включено в Discord Developer Portal
   ]
 });
 
@@ -36,13 +36,13 @@ client.on(Events.GuildMemberAdd, async (member) => {
         components: [
           {
             type: 10,
-            content: `### Greetings <@${member.id}> ! Nice to having you there.\n\nWe are still setting up this server for your convenience. We recommend that you start with the <#1263655414449307658> channel.\n\nUse command \`/bump\` by <@235148962103951360> and <@1222548162741538938> to granted <@&1239000770331017306> role and access to [🔒︎**devlog**](https://discord.com/channels/1236606426865078354/1263655414449307658/1497887885146329189) for limited time.`
+            content: `### Greetings <@${member.id}> ! Nice to having you there.\n\nWe are still setting up this server for your convenience. We recommend that you start with the <#1263655414449307658> channel.\n\nUse command \`/bump\` by <@235148962103951360> and <@1222548162741538938> to granted <@&1239000770331017306> role and access to [🔒︎**devlog**](https://discord.com) for limited time.`
           }
         ]
       }
     ],
     allowed_mentions: {
-      users: [member.id] // Пингует только вошедшего, но не пингует ботов и роль
+      users: [member.id]
     }
   };
 
@@ -52,7 +52,6 @@ client.on(Events.GuildMemberAdd, async (member) => {
 // Событие: Участник вышел с сервера
 client.on(Events.GuildMemberRemove, async (member) => {
   const memberCount = member.guild.memberCount;
-  // Упоминание + никнейм (на случай если клиент не закэшировал вышедшего пользователя)
   const userDisplay = `<@${member.id}> (**${member.user.username}**)`;
 
   const payload = {
