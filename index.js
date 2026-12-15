@@ -12,7 +12,7 @@ const client = new Client({
 
 async function sendComponentV2Message(payload) {
   try {
-    const response = await fetch(`https://discord.com{CHANNEL_ID}/messages`, {
+    const response = await fetch(`https://discord.com` + `/api/v10/channels/${CHANNEL_ID}/messages`, {
       method: 'POST',
       headers: {
         'Authorization': `Bot ${TOKEN}`,
